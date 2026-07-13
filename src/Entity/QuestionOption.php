@@ -14,7 +14,7 @@ class QuestionOption
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'options')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Question $question = null;
 
     #[ORM\Column(length: 255)]

@@ -16,7 +16,7 @@ class Question
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'questions')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Quiz $quiz = null;
 
     #[ORM\Column(length: 255)]
@@ -28,7 +28,7 @@ class Question
     /**
      * @var Collection<int, QuestionOption>
      */
-    #[ORM\OneToMany(targetEntity: QuestionOption::class, mappedBy: 'question', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: QuestionOption::class, mappedBy: 'question')]
     private Collection $options;
 
     public function __construct()
