@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Service\QuizGenerator\Multiplication;
+use App\Service\QuizGenerator\Square;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -17,8 +18,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class QuizInitCommand extends Command
 {
-    public function __construct(private readonly Multiplication $generator)
-    {
+    public function __construct(
+        private readonly Multiplication $multiplication,
+        private readonly Square $square,
+    ) {
         parent::__construct();
     }
 
@@ -31,7 +34,10 @@ class QuizInitCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $io->note('таблиця множення');
-        $this->generator->generate();
+        $this->multiplication->generate();
+
+        $io->note('квадрати чисел');
+        $this->square->generate();
 
         $io->success('готово');
 
